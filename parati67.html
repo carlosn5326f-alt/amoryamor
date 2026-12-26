@@ -1,0 +1,1082 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Amorcito ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #f5d49a;
+    --red: #a73548;
+    --cream: #fff5e9;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #71313a, #341923 48%, #100b15);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+    radial-gradient(circle at 15% 20%, #e9b56a18, transparent 30%),
+    radial-gradient(circle at 85% 75%, #d849591c, transparent 30%);
+    z-index: -1;
+}
+
+/* NIEVE */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 20;
+    animation: snowfall linear forwards;
+    opacity: .8;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+        opacity: .2;
+    }
+}
+
+/* ESTRELLAS */
+
+.star {
+    position: fixed;
+    color: #ffe6a8;
+    pointer-events: none;
+    animation: sparkle 3s infinite ease-in-out;
+    z-index: 0;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: .2; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* PAGINAS */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 65px 18px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter .9s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+h1 {
+    color: var(--gold);
+    font-size: clamp(42px, 8vw, 75px);
+    line-height: 1.15;
+    margin: 20px 0;
+    text-shadow: 0 0 30px #e7b86b40;
+}
+
+h2 {
+    color: var(--gold);
+    font-size: clamp(29px, 6vw, 43px);
+    margin: 15px 0 25px;
+}
+
+.subtitle {
+    color: #e9c8b9;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.description {
+    color: #f2ded5;
+    line-height: 2;
+    font-size: 14px;
+    max-width: 520px;
+    margin: 10px auto;
+}
+
+.gold-line {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto;
+    box-shadow: 0 0 12px var(--gold);
+}
+
+/* BOTONES */
+
+button {
+    background: linear-gradient(135deg, #c35a62, #852d40);
+    border: 1px solid #f2cd91;
+    border-radius: 40px;
+    padding: 14px 28px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    margin: 12px 6px;
+    transition: .35s;
+    box-shadow: 0 5px 20px #0003;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 25px #dba65a55;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #d9b984;
+}
+
+.music-button {
+    position: fixed;
+    top: 17px;
+    right: 15px;
+    z-index: 30;
+    background: #341923cc;
+    border: 1px solid #dcbf86;
+    padding: 10px 15px;
+    font-size: 11px;
+}
+
+/* ARBOL */
+
+.tree {
+    font-size: 90px;
+    margin: 10px 0;
+    position: relative;
+    animation: treeFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #f1c56b40);
+}
+
+@keyframes treeFloat {
+    50% { transform: translateY(-9px); }
+}
+
+.tree-light {
+    position: absolute;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background: #ffe4a1;
+    box-shadow: 0 0 15px #ffe4a1;
+    animation: lights 1s infinite alternate;
+}
+
+.l1 { top: 25px; left: 35px; }
+.l2 { top: 65px; right: 38px; animation-delay: .4s; }
+.l3 { top: 100px; left: 50px; animation-delay: .7s; }
+.l4 { top: 130px; right: 40px; animation-delay: .2s; }
+
+@keyframes lights {
+    from { opacity: .3; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+/* REGALO */
+
+.gift-container {
+    margin: 35px 0;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.gift {
+    position: relative;
+    width: 145px;
+    height: 115px;
+    background: linear-gradient(135deg, #c94c59, #802638);
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #0005;
+    transition: .5s;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 58px;
+    width: 28px;
+    height: 115px;
+    background: #f5d49a;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 160px;
+    height: 25px;
+    background: #d75c69;
+    border-radius: 5px;
+}
+
+.gift-lid {
+    position: absolute;
+    top: -23px;
+    left: -10px;
+    width: 165px;
+    height: 28px;
+    border-radius: 5px;
+    background: #d75c69;
+    z-index: 2;
+    transition: .8s;
+    transform-origin: left bottom;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -53px;
+    left: 48px;
+    font-size: 45px;
+    z-index: 3;
+}
+
+.gift.open .gift-lid {
+    transform: rotate(-120deg) translateY(-20px);
+}
+
+.gift.open {
+    animation: giftOpen .7s ease;
+}
+
+@keyframes giftOpen {
+    50% { transform: scale(1.1); }
+}
+
+.gift-container p {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #f3d5bb;
+    letter-spacing: 1px;
+}
+
+/* DEDICATORIA */
+
+#dedication {
+    display: none;
+    max-width: 430px;
+    margin: 25px auto;
+    padding: 20px;
+    border: 1px solid #e8c68d;
+    border-radius: 15px;
+    background: #ffffff12;
+    animation: pageEnter 1s ease;
+}
+
+#dedication p {
+    line-height: 2;
+    font-size: 13px;
+    color: #f6e1d4;
+}
+
+/* CARTA */
+
+.letter {
+    background: linear-gradient(145deg, #fff9ef, #f4e5d1);
+    color: #60353b;
+    width: min(680px, 96%);
+    padding: 40px 35px;
+    border: 2px solid #d5b57f;
+    border-radius: 5px;
+    box-shadow: 0 15px 60px #0006;
+    position: relative;
+}
+
+.letter::before {
+    content: "❄";
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    color: #bd8d61;
+    font-size: 22px;
+}
+
+.letter p {
+    text-align: left;
+    line-height: 2;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.letter .signature {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #a83d4b;
+    margin-top: 30px;
+}
+
+/* FOTOGRAFIAS */
+
+.gallery {
+    width: min(630px, 95%);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 30px auto;
+}
+
+.polaroid {
+    background: #fff8ed;
+    padding: 9px 9px 25px;
+    box-shadow: 0 8px 25px #0006;
+    transition: .4s;
+}
+
+.polaroid:nth-child(odd) {
+    transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0) scale(1.04);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.polaroid span {
+    display: block;
+    color: #733d43;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.photo-error {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #ead9c6;
+    color: #733d43;
+    font-size: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* MENSAJE FINAL */
+
+.final-text {
+    max-width: 600px;
+    font-size: 14px;
+    color: #f3ded4;
+    line-height: 2.2;
+    margin: 15px auto;
+}
+
+/* CORAZON */
+
+.big-heart {
+    font-size: 85px;
+    margin: 20px;
+    filter: drop-shadow(0 0 20px #ff6375);
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.16); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+}
+
+/* CORAZONES FLOTANTES */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatHeart 7s linear forwards;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    color: #c8a9a0;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+@media(max-width: 550px) {
+    .letter { padding: 30px 22px; }
+    .letter p { font-size: 12px; }
+    .gallery { gap: 13px; }
+    .polaroid img { height: 135px; }
+    .music-button { top: 10px; right: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+    ♫ Activar música
+</button>
+
+
+<!-- PAGINA 1: PORTADA -->
+
+<section class="page active" id="page1">
+
+    <div class="subtitle">
+        25 DE DICIEMBRE · NAVIDAD 2026
+    </div>
+
+    <div class="tree">
+        🎄
+        <span class="tree-light l1"></span>
+        <span class="tree-light l2"></span>
+        <span class="tree-light l3"></span>
+        <span class="tree-light l4"></span>
+    </div>
+
+    <h1>Para mi<br>Amorcito ❤️</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="description">
+        Para mi Amorcito, la persona que hizo
+        que este año estuviera lleno de recuerdos,
+        sonrisas y momentos que siempre llevaré
+        en mi corazón.
+    </p>
+
+    <div class="gift-container" onclick="openGift()">
+
+        <div class="gift" id="gift">
+            <div class="gift-lid"></div>
+            <div class="gift-bow">🎀</div>
+        </div>
+
+        <p id="giftText">
+            TOCA EL REGALO PARA DESCUBRIR TU SORPRESA
+        </p>
+
+    </div>
+
+    <div id="dedication">
+
+        <h2 style="font-size:27px;">
+            Para mi Amorcito ❤️
+        </h2>
+
+        <p>
+            Antes de que leas esta cartita, quiero que sepas
+            que este pequeño regalo fue hecho pensando en ti.
+
+            <br><br>
+
+            No hay regalo que pueda expresar lo feliz que
+            me hace tenerte en mi vida. Gracias por formar
+            parte de mis días y por regalarme tantos momentos
+            bonitos durante este año.
+
+            <br><br>
+
+            Esta Navidad quería darte algo que pudieras
+            guardar y volver a leer cada vez que quisieras
+            recordar cuánto te amo.
+
+            <br><br>
+
+            Espero que te guste, mi niña hermosa. 💗
+        </p>
+
+    </div>
+
+    <button id="startButton" style="display:none" onclick="nextPage(2)">
+        Leer mi carta navideña 💌
+    </button>
+
+    <footer>
+        Hecho especialmente para ti, con muchísimo amor.
+    </footer>
+
+</section>
+
+
+<!-- PAGINA 2: CARTA -->
+
+<section class="page" id="page2">
+
+    <div class="subtitle">UNAS PALABRAS PARA TI</div>
+
+    <h2>Mi carta navideña ❤️</h2>
+
+    <div class="letter">
+
+        <p><strong>Amor lindote,</strong></p>
+
+        <p>
+        Feliz Navidad, mi linda. ❤️
+        Hoy quiero regalarte algo diferente, algo que puedas
+        leer y guardar, porque hay muchas cosas que quisiera
+        decirte y a veces las palabras no me alcanzan.
+        </p>
+
+        <p>
+        Si me pongo a pensar en este año, una de las primeras
+        cosas que vienen a mi mente eres tú. Me hace muy feliz
+        recordar todos los momentos que compartimos, nuestras
+        risas, nuestras conversaciones, los abrazos, las
+        ocurrencias y hasta esos pequeños momentos que quizás
+        parecen sencillos, pero que para mí significan muchísimo.
+        </p>
+
+        <p>
+        Gracias por formar parte de mis días, por cada sonrisa,
+        por tu cariño y por hacer que tantos momentos se
+        conviertan en recuerdos que quiero conservar siempre.
+        No sabes lo bonito que ha sido tenerte a mi lado y
+        poder seguir construyendo nuestra historia.
+        </p>
+
+        <p>
+        Este año me dejó muchísimas experiencias, pero sin
+        duda una de las cosas más bonitas fue compartirlas
+        contigo. No necesito que todos los días sean perfectos,
+        porque lo que realmente quiero es seguir viviendo
+        momentos a tu lado, aprendiendo juntos y disfrutando
+        de cada pequeña aventura.
+        </p>
+
+        <p>
+        Me encanta pensar en todas las cosas que todavía
+        nos faltan por vivir. Tmb aunque hubieran dias malos
+        o dias donde no nos entendieramos, siempre es bueno estar 
+        contigo, incluso en esos momentos donde todo se sentia mal
+        o incluso triste, son cosas que quedan atras y nunca importaran
+        esos malos dias.
+        </p>
+
+        <p>
+        Gracias por tener paciencia conmigo, por cada detalle,
+        por cada conversación y por hacerme sentir que incluso
+        los días más normales pueden convertirse en recuerdos
+        especiales cuando los comparto contigo.
+        </p>
+
+        <p>
+        Espero que esta Navidad esté llena de felicidad,
+        tranquilidad y cosas bonitas para ti. Deseo que
+        nunca te falten motivos para sonreír y que siempre
+        recuerdes lo especial que eres.
+        </p>
+
+        <p>
+        Si pudiera pedir algo para nosotros, sería que nunca
+        nos falten las ganas de seguir compartiendo, de
+        apoyarnos y de encontrar felicidad en las pequeñas
+        cosas que hacen tan bonita nuestra historia.
+        </p>
+
+        <p class="signature">
+            Con muchísimo amor,<br>
+            Carlitos. ❤️
+        </p>
+
+    </div>
+
+    <button class="secondary" onclick="nextPage(1)">
+        ← Anterior
+    </button>
+
+    <button onclick="nextPage(3)">
+        Nuestros recuerdos ✨
+    </button>
+
+</section>
+
+
+<!-- PAGINA 3: FOTOGRAFIAS -->
+
+<section class="page" id="page3">
+
+    <div class="subtitle">NUESTRA PEQUEÑA HISTORIA</div>
+
+    <h2>Un año de momentos bonitos</h2>
+
+    <p class="description">
+        Cada fotografía guarda un pedacito de nuestra historia.
+        Y si pudiera volver a vivir cada uno de estos momentos,
+        elegiría compartirlos contigo otra vez.
+    </p>
+
+    <div class="gallery">
+
+        <div class="polaroid">
+            <img src="foto1.jpeg" alt="Recuerdo 1">
+            <span>Un momento contigo ❤️</span>
+        </div>
+
+        <div class="polaroid">
+            <img src="foto2.jpeg" alt="Recuerdo 2">
+            <span>De mis días favoritos</span>
+        </div>
+
+        <div class="polaroid">
+            <img src="foto3.jpeg" alt="Recuerdo 3">
+            <span>Tú y yo ✨</span>
+        </div>
+
+        <div class="polaroid">
+            <img src="foto4.jpeg" alt="Recuerdo 4">
+            <span>Recuerdos que atesoro</span>
+        </div>
+
+        <div class="polaroid">
+            <img src="foto5.jpeg" alt="Recuerdo 5">
+            <span>Y muchos más por vivir</span>
+        </div>
+
+    </div>
+
+    <button class="secondary" onclick="nextPage(2)">
+        ← Anterior
+    </button>
+
+    <button onclick="nextPage(4)">
+        Continuar ❤️
+    </button>
+
+</section>
+
+
+<!-- PAGINA 4: DESEO NAVIDEÑO -->
+
+<section class="page" id="page4">
+
+    <div class="tree">🌟</div>
+
+    <div class="subtitle">MI DESEO PARA NOSOTROS</div>
+
+    <h2>Muchas Navidades más...</h2>
+
+    <div class="final-text">
+
+        Quiero que sepas que mi deseo para esta Navidad
+        no es solamente recibir regalos o vivir momentos
+        bonitos, sino que podamos seguir compartiendo
+        muchísimas experiencias juntos.
+
+        <br><br>
+
+        Quiero seguir conociendo nuevas versiones de ti,
+        seguir escuchando tus historias, celebrar tus logros,
+        acompañarte en tus días buenos y también en aquellos
+        en los que las cosas no salgan como esperamos.
+
+        <br><br>
+
+        Ojalá que el próximo año nos regale nuevas aventuras,
+         más risas, más abrazos, mas besitos y muchísimas
+        razones para agradecer que nos tenemos.
+
+        <br><br>
+
+        Gracias por ser parte de mi vida y por hacer que
+        este año tenga recuerdos tan especiales. TE AMO 
+
+        <br><br>
+
+        Te amo muchísimo, mi niña hermosa. ❤️
+
+        <br><br>
+
+        Feliz Navidad, amor.
+
+    </div>
+
+    <div class="big-heart">❤️</div>
+
+    <button class="secondary" onclick="nextPage(3)">
+        ← Volver
+    </button>
+
+    <button onclick="nextPage(5)">
+        Tengo algo más para ti 💌
+    </button>
+
+</section>
+
+
+<!-- PAGINA 5: SORPRESA FINAL -->
+
+<section class="page" id="page5">
+
+    <div class="subtitle">UNA ÚLTIMA SORPRESA</div>
+
+    <div class="big-heart">❤️</div>
+
+    <h1>Mi lugar favorito<br>siempre será a tu lado.</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="final-text">
+
+        Si llegaste hasta aquí, quiero que vuelvas a leer
+        cada palabra y recuerdes que detrás de esta pequeña
+        página hay alguien que está muy feliz de compartir
+        su vida contigo.
+
+        <br><br>
+
+        Gracias por cada momento de este año, por cada
+        sonrisa y por todos esos recuerdos que ahora
+        forman parte de nuestra historia.
+
+        <br><br>
+
+        No sé exactamente qué nos espera en el futuro,
+        pero sí sé que quiero seguir creando recuerdos
+        bonitos contigo.
+
+        <br><br>
+
+        Que esta sea solamente una de muchísimas Navidades
+        que podamos compartir.
+
+    </p>
+
+    <h2>Feliz Navidad, mi amor. 🎄</h2>
+
+    <p class="subtitle">
+        TÚ, YO Y MUCHOS MOMENTOS MÁS.
+    </p>
+
+    <button onclick="nextPage(1)">
+        Volver a vivir esta sorpresa ❤️
+    </button>
+
+    <footer>
+        Una pequeña carta, con un amor enorme.
+    </footer>
+
+</section>
+
+
+<script>
+
+/* CAMBIAR PAGINAS */
+
+function nextPage(number) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById('page' + number).classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+    if(number === 5) {
+        heartExplosion();
+    }
+}
+
+
+/* REGALO */
+
+let giftOpened = false;
+
+function openGift() {
+
+    if(giftOpened) return;
+
+    giftOpened = true;
+
+    document.getElementById('gift').classList.add('open');
+
+    document.getElementById('giftText').innerHTML =
+    'UNA PEQUEÑA SORPRESA PARA TI ❤️';
+
+    document.getElementById('dedication').style.display = 'block';
+
+    document.getElementById('startButton').style.display = 'inline-block';
+
+    heartExplosion();
+}
+
+
+/* NIEVE */
+
+function createSnow() {
+
+    const snow = document.createElement('div');
+
+    snow.className = 'snow';
+    snow.innerHTML = '❄';
+
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (Math.random() * 12 + 8) + 'px';
+    snow.style.animationDuration = (Math.random() * 6 + 5) + 's';
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 11000);
+}
+
+setInterval(createSnow, 220);
+
+
+/* ESTRELLAS */
+
+for(let i = 0; i < 22; i++) {
+
+    const star = document.createElement('div');
+
+    star.className = 'star';
+    star.innerHTML = '✦';
+
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 3 + 's';
+
+    document.body.appendChild(star);
+}
+
+
+/* CORAZONES FLOTANTES */
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'floating-heart';
+
+    const hearts = ['❤️', '💕', '💗', '✨'];
+
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 18 + 13) + 'px';
+    heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 1300);
+
+
+/* EXPLOSION DE CORAZONES */
+
+function heartExplosion() {
+
+    for(let i = 0; i < 25; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement('div');
+
+            heart.innerHTML = ['❤️','💗','💕','✨'][Math.floor(Math.random()*4)];
+
+            heart.style.position = 'fixed';
+            heart.style.left = (Math.random()*100) + 'vw';
+            heart.style.top = (Math.random()*100) + 'vh';
+            heart.style.fontSize = '25px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '40';
+
+            heart.animate([
+                { transform: 'scale(0) rotate(0deg)', opacity: 0 },
+                { transform: 'scale(1.5) rotate(30deg)', opacity: 1 },
+                { transform: 'scale(.2) translateY(-80px)', opacity: 0 }
+            ], {
+                duration: 1800,
+                easing: 'ease-out'
+            });
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 1900);
+
+        }, i * 80);
+    }
+}
+
+
+/* MUSICA ORIGINAL */
+
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+    523.25, 659.25, 783.99, 659.25,
+    587.33, 698.46, 880.00, 698.46,
+    523.25, 659.25, 783.99, 1046.50,
+    880.00, 783.99, 659.25, 587.33
+];
+
+function playNote(frequency) {
+
+    if(!audioContext || audioContext.state !== 'running') return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.045,
+        audioContext.currentTime + 0.15
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 1.3
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 1.4);
+}
+
+async function toggleMusic() {
+
+    const button = document.getElementById('musicButton');
+
+    if(!audioContext) {
+
+        const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+        if(!AudioContextClass) {
+            button.textContent = 'Audio no disponible';
+            return;
+        }
+
+        audioContext = new AudioContextClass();
+    }
+
+    if(musicPlaying) {
+
+        clearInterval(musicTimer);
+
+        await audioContext.suspend();
+
+        musicPlaying = false;
+
+        button.textContent = '♫ Activar música';
+
+    } else {
+
+        await audioContext.resume();
+
+        musicPlaying = true;
+
+        button.textContent = '♫ Pausar música';
+
+        playNote(melody[noteIndex]);
+
+        musicTimer = setInterval(() => {
+
+            noteIndex = (noteIndex + 1) % melody.length;
+
+            playNote(melody[noteIndex]);
+
+        }, 650);
+    }
+}
+
+
+/* COMPROBAR FOTOGRAFIAS */
+
+document.querySelectorAll('.polaroid img').forEach(img => {
+
+    img.addEventListener('error', function() {
+
+        this.alt = 'Fotografía no encontrada';
+
+        this.classList.add('photo-error');
+
+        this.src = '';
+
+        this.style.display = 'flex';
+
+        this.outerHTML = `
+            <div class="photo-error" style="height:185px;">
+                No se encontró esta fotografía.<br>
+                Revisa el nombre y la carpeta.
+            </div>
+        `;
+    });
+
+});
+
+</script>
+
+</body>
+</html>
